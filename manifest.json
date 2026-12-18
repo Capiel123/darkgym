@@ -2,12 +2,21 @@
   "id": "/treino-pwa/",
   "name": "Treino Academia",
   "short_name": "Treino",
+  "description": "Fichas de treino, séries, timer de descanso com avisos, histórico e evolução. Funciona offline.",
+  "lang": "pt-BR",
+  "dir": "ltr",
   "start_url": "/treino-pwa/",
   "scope": "/treino-pwa/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
   "background_color": "#08060a",
   "theme_color": "#08060a",
-  "orientation": "portrait",
+  "categories": ["health", "fitness", "sports"],
+  "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
   "icons": [
     {
       "src": "/treino-pwa/icon-192.png",

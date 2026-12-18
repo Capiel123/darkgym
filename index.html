@@ -10,6 +10,7 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Treino">
 
@@ -75,7 +76,7 @@ header h1{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:
 
 .icon-btn{
   background:var(--card);border:1px solid var(--line);color:var(--txt);
-  width:40px;height:40px;border-radius:12px;font-size:16px;cursor:pointer;
+  width:44px;height:44px;border-radius:12px;font-size:16px;cursor:pointer;
   display:grid;place-items:center;flex:none;transition:transform .1s;
 }
 .icon-btn:active{transform:scale(.92)}
@@ -118,7 +119,7 @@ header h1{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:
 .item-dica{font-size:12px;color:var(--muted);margin-top:5px;opacity:.8;font-style:italic;
   display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .mini-btn{
-  width:34px;height:34px;border-radius:10px;background:transparent;border:1px solid var(--line);
+  width:44px;height:44px;border-radius:11px;background:transparent;border:1px solid var(--line);
   color:var(--muted);font-size:13px;cursor:pointer;flex:none;display:grid;place-items:center;
 }
 .mini-btn:active{transform:scale(.92)}
@@ -152,6 +153,7 @@ header h1{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:
   font-family:inherit;transition:transform .1s;
 }
 .btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.42;cursor:default;transform:none}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;
   box-shadow:0 6px 22px -6px var(--accent)}
 .btn.ghost{background:transparent;color:var(--txt)}
@@ -296,7 +298,7 @@ header h1{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:
 .stat .n{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--accent);line-height:1}
 .stat .l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:5px}
 .hist-item{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:9px;overflow:hidden}
-.hist-linha{display:flex;align-items:center;gap:11px;padding:12px 14px;cursor:pointer}
+.hist-linha{display:flex;align-items:center;gap:11px;padding:12px 14px;cursor:pointer;width:100%;background:transparent;border:0;color:inherit;font:inherit;text-align:left;min-height:58px}
 .hist-letra{
   width:34px;height:34px;border-radius:10px;background:var(--card2);border:1px solid var(--line);
   display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:var(--accent);flex:none;
@@ -352,10 +354,123 @@ textarea#backup-texto{
   font-family:ui-monospace,Menlo,monospace;outline:none;resize:vertical;margin-top:10px;
 }
 .rodape{text-align:center;color:var(--muted);font-size:11px;margin-top:34px;line-height:1.7}
+
+/* ================= ACESSIBILIDADE E UTILIDADES ================= */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.switch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* ================= ONBOARDING / FORMATO ================= */
+.onb-hero{margin:12px 0 18px}
+.onb-hero h1{font-size:28px;line-height:1.15;margin-bottom:8px}
+.onb-hero p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.onb-passos{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.onb-passo{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.45}
+.onb-passo b{font-family:var(--serif);color:var(--accent);font-size:20px;line-height:1.1;flex:none}
+.dias-rolagem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:2px 2px 8px}
+.dia-chip{min-width:0;min-height:48px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--txt);font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 2px}
+.dia-chip b{font-family:var(--serif);font-size:20px;line-height:1;color:var(--txt)}
+.dia-chip span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.dia-chip.ativo{background:var(--accent-soft);border-color:var(--accent)}
+.dia-chip.ativo b,.dia-chip.ativo span{color:var(--accent)}
+.formatos{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.formato-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;color:var(--txt);font-family:inherit;cursor:pointer;position:relative;min-height:64px}
+.formato-card.ativo{border-color:var(--accent);background:var(--accent-soft)}
+.formato-selo{flex:none;min-width:50px;height:42px;padding:0 8px;border-radius:11px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--serif);font-size:17px;font-weight:700;color:var(--accent);letter-spacing:1px}
+.formato-card.ativo .formato-selo{border-color:var(--accent-line)}
+.formato-info{flex:1;min-width:0}
+.formato-nome{font-size:14.5px;font-weight:600;line-height:1.3}
+.formato-sub{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4}
+.formato-check{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:transparent}
+.formato-card.ativo .formato-check{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.dias-desc{font-size:12.5px;color:var(--muted);line-height:1.5;margin:2px 0 12px}
+.onb-cta{margin-top:16px}
+
+/* ================= INSTALAR APP ================= */
+.instalar{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--accent-line);border-radius:16px;padding:13px 14px;margin-bottom:16px}
+.instalar-txt{flex:1;min-width:0}
+.instalar-titulo{font-size:13.5px;font-weight:600;line-height:1.35}
+.instalar-sub{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.45}
+.instalar-acoes{display:flex;flex-direction:column;gap:6px;flex:none;align-items:stretch}
+.btn-instalar{min-height:40px;border-radius:11px;padding:8px 12px;background:var(--accent);color:var(--accent-ink);border:0;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn-instalar:active{transform:scale(.96)}
+.btn-fechar{min-height:32px;border:0;background:transparent;color:var(--muted);font-size:11.5px;cursor:pointer;font-family:inherit;text-decoration:underline}
+.btn-add-treino{width:100%;min-height:52px;margin-top:12px;border-radius:16px;border:1px dashed var(--line);background:transparent;color:var(--muted);font-family:inherit;font-size:13.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-add-treino:active{transform:scale(.98)}
+
+/* ================= AJUSTES / STEPPER ================= */
+.stepper{display:flex;align-items:center;gap:2px;flex:none;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:2px}
+.stepper button{width:42px;height:42px;border:0;border-radius:9px;background:transparent;color:var(--accent);font-size:21px;font-family:inherit;cursor:pointer;line-height:1}
+.stepper button:active{background:var(--accent-soft)}
+.stepper button:disabled{opacity:.32;cursor:default}
+.stepper b{min-width:32px;text-align:center;font-family:var(--serif);font-size:20px;color:var(--txt);font-variant-numeric:tabular-nums}
+.switch{padding:0;appearance:none;-webkit-appearance:none;box-sizing:border-box}
+.switch[aria-checked="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.switch[aria-checked="true"]::after{transform:translateX(21px);background:var(--accent)}
+.ajuste-linha{display:flex;align-items:center;gap:12px}
+.ajuste-linha .ajuste-txt{flex:1;min-width:0}
+.ajuste-linha .sub{margin:3px 0 0}
+.btn-som{width:100%;margin-top:2px;padding:12px;font-size:13px}
+.backup-cards{display:flex;flex-direction:column;gap:9px;margin:10px 0 12px}
+.backup-card{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px 13px}
+.backup-info{flex:1;min-width:150px}
+.backup-info b{display:block;font-size:13.5px;font-weight:600}
+.backup-info span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+.backup-btns{display:flex;gap:6px;flex:none}
+.btn-mini{min-height:40px;padding:8px 12px;border-radius:11px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn-mini.ghost{background:transparent;color:var(--txt);border-color:var(--line)}
+.btn-mini:active{transform:scale(.96)}
+.caixa-importar{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px 13px;margin-top:10px}
+.caixa-importar .btn{margin-top:9px}
+.caixa-importar textarea{margin-top:9px}
+.card-ajuste{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:10px}
+.card-ajuste .txt{font-size:14px;font-weight:600}
+.card-ajuste .sub{font-size:12px;color:var(--muted);margin:3px 0 10px;line-height:1.5}
+.card-ajuste .acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card-ajuste .btn{margin-top:0;padding:11px 8px;font-size:13px}
+.card-ajuste .btn.linha{grid-column:1/-1}
+
+/* ================= EXECUÇÃO: DICA DE PREENCHIMENTO ================= */
+.input-dica{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.4}
+.input-dica b{color:var(--accent);font-weight:600}
+.item-ultimo{font-size:11.5px;color:var(--accent);margin-top:4px}
+
+/* ================= HISTÓRICO / ESTATÍSTICAS ================= */
+.stats.resumo{grid-template-columns:repeat(2,1fr);gap:9px}
+.stats.resumo .stat{padding:13px 12px;text-align:left}
+.stats.resumo .stat .n{font-size:23px}
+.stats.resumo .stat .l{margin-top:4px}
+.filtros{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:4px;scrollbar-width:none}
+.filtros::-webkit-scrollbar{display:none}
+.filtros .chip{min-height:40px;padding:8px 13px;font-size:12.5px;display:inline-flex;align-items:center;gap:5px}
+.filtros .chip.ativo{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.semana-chart{display:flex;align-items:flex-end;gap:6px;height:158px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px 10px}
+.semana-col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;gap:5px}
+.semana-val{font-size:10px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.semana-trilha{flex:1;width:100%;min-height:0;display:flex;align-items:flex-end;justify-content:center}
+.semana-barra{width:100%;max-width:34px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,var(--accent),var(--accent-line));min-height:3px;transition:height .3s}
+.semana-col.agora .semana-barra{box-shadow:0 0 14px -2px var(--accent)}
+.semana-col.agora .semana-val{color:var(--accent);font-weight:700}
+.semana-col.zero .semana-barra{background:var(--line);opacity:.55}
+.semana-rot{font-size:10px;color:var(--muted);letter-spacing:.2px;white-space:nowrap}
+.semana-legenda{font-size:11.5px;color:var(--muted);margin:7px 2px 0;line-height:1.5}
+.pr-lista{display:flex;flex-direction:column;gap:7px;margin-bottom:6px}
+.pr-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+.pr-nome{font-size:13px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pr-val{font-size:12px;color:var(--accent);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+@media (max-width:370px){
+  .semana-chart{gap:4px;padding-left:8px;padding-right:8px}
+  .semana-val{font-size:9px}
+  .semana-rot{font-size:9px}
+}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<div id="aviso-vivo" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
 <script>
 /* ============================================================
@@ -364,7 +479,13 @@ textarea#backup-texto{
 const LS_KEY    = 'treino_app_v2';
 const LS_ANTIGO = 'treino_app_v1';
 const LS_SESSAO = 'treino_sessao_v1';
-const LETRAS    = ['A','B','C','D'];
+const LETRAS_MAX = ['A','B','C','D','E','F','G'];
+
+const TROCA_APOS_PADRAO = 6;   // treinos repetidos da mesma letra antes de sugerir troca
+const TROCA_APOS_MIN = 2;
+const TROCA_APOS_MAX = 20;
+
+const TEMA_COR = { gotico:'#08060a', abismo:'#06090f', sangue:'#0c0607', nevoa:'#0b0c0e' };
 
 const TEMPO_SERIE_PADRAO = 35;   // segundos estimados por série de peso/corpo
 
@@ -392,6 +513,51 @@ const TEMAS = [
   { id:'nevoa',  nome:'Névoa',   desc:'Prata e cinza',   cores:['#0b0c0e','#16181c','#c3d0dd'] }
 ];
 
+/* Modelos de divisão de treino: cada dia vira uma letra (A, B, C...). */
+const MODELOS_FORMATO = [
+  { id:'ab-full', nome:'AB · Full body 2x', resumo:'Corpo inteiro nos dois dias', dias:[
+    'Full body A · corpo inteiro',
+    'Full body B · corpo inteiro'
+  ]},
+  { id:'abc-full', nome:'ABC · Full body 3x', resumo:'Corpo inteiro três vezes na semana', dias:[
+    'Full body A · corpo inteiro',
+    'Full body B · corpo inteiro',
+    'Full body C · corpo inteiro'
+  ]},
+  { id:'abc-ppl', nome:'ABC · Push / Pull / Legs', resumo:'Empurrar, puxar e pernas', dias:[
+    'Push · peito, ombro e tríceps',
+    'Pull · costas e bíceps',
+    'Legs · pernas e glúteos'
+  ]},
+  { id:'abcd-ul', nome:'ABCD · Superior / Inferior 2x', resumo:'Dois superiores e dois inferiores', dias:[
+    'Superior A · peito, costas e ombros',
+    'Inferior A · pernas e glúteos',
+    'Superior B · braços, ombros e costas',
+    'Inferior B · pernas e core'
+  ]},
+  { id:'abcd-ppl', nome:'ABCD · Push / Pull / Legs + Full body', resumo:'PPL e um dia de corpo inteiro', dias:[
+    'Push · peito, ombro e tríceps',
+    'Pull · costas e bíceps',
+    'Legs · pernas e glúteos',
+    'Full body · corpo inteiro'
+  ]},
+  { id:'abcde', nome:'ABCDE · PPL + Superior / Inferior', resumo:'Cinco dias com divisão completa', dias:[
+    'Push · peito, ombro e tríceps',
+    'Pull · costas e bíceps',
+    'Legs · pernas e glúteos',
+    'Superior · peito, costas e ombros',
+    'Inferior · pernas, glúteos e core'
+  ]},
+  { id:'abcdef', nome:'ABCDEF · Push / Pull / Legs 2x', resumo:'PPL repetido duas vezes na semana', dias:[
+    'Push A · peito, ombro e tríceps',
+    'Pull A · costas e bíceps',
+    'Legs A · pernas e glúteos',
+    'Push B · peito, ombro e tríceps',
+    'Pull B · costas e bíceps',
+    'Legs B · pernas e glúteos'
+  ]}
+];
+
 /* ============================================================
    ESTADO
 ============================================================ */
@@ -403,7 +569,12 @@ const ui = {
   exec:null,
   histAberto:null,
   skipFeedback:null,
-  retomadoEm:0
+  retomadoEm:0,
+  histFiltro:'todos',
+  onbModelo:'abcd-ul',
+  onbDias:4,
+  instalarDispensado:false,
+  temPromptInstalar:false
 };
 
 /* ============================================================
@@ -448,6 +619,169 @@ function descRegistro(r){
   if (r.reps != null) p.push(r.reps + ' reps');
   if (r.carga != null) p.push(r.carga + ' kg');
   return p.join(' · ');
+}
+function num(v, padrao){
+  if (v == null || v === '') return padrao;
+  const n = Number(String(v).trim().replace(',', '.'));
+  return Number.isFinite(n) ? n : padrao;
+}
+function fmtVolume(kg){
+  kg = Number(kg) || 0;
+  if (!kg) return '0 kg';
+  if (kg >= 1000) return (kg / 1000).toLocaleString('pt-BR', { maximumFractionDigits:1 }) + ' t';
+  return Math.round(kg).toLocaleString('pt-BR') + ' kg';
+}
+function fmtVolumeCurto(kg){
+  kg = Number(kg) || 0;
+  if (!kg) return '–';
+  if (kg >= 1000) return (kg / 1000).toFixed(1).replace('.', ',') + 't';
+  return Math.round(kg) + 'kg';
+}
+
+/* ---- Formato de treino (letras ativas) ---- */
+function sanitizarLetras(arr){
+  const vistas = [];
+  (Array.isArray(arr) ? arr : []).forEach(l => {
+    const s = String(l || '').trim().toUpperCase();
+    if (LETRAS_MAX.indexOf(s) >= 0 && vistas.indexOf(s) < 0) vistas.push(s);
+  });
+  vistas.sort((a,b) => LETRAS_MAX.indexOf(a) - LETRAS_MAX.indexOf(b));
+  return vistas.slice(0, LETRAS_MAX.length);
+}
+function letrasAtivas(){
+  const f = app.config && app.config.formato;
+  const l = f && sanitizarLetras(f.letras);
+  return l && l.length ? l : LETRAS_MAX.slice(0,4);
+}
+function rotuloLetras(letras){
+  const n = letras.length;
+  return letras.join('') + ' · ' + n + (n === 1 ? ' dia' : ' dias');
+}
+function modeloPorId(id){ return MODELOS_FORMATO.find(m => m.id === id) || null; }
+function modeloPorDias(dias){ return MODELOS_FORMATO.find(m => m.dias.length === dias) || null; }
+function nomeFormatoAtual(){
+  const f = (app.config && app.config.formato) || {};
+  if (f.id && f.id !== 'personalizado' && f.nome) return f.nome;
+  return 'Personalizado · ' + rotuloLetras(letrasAtivas());
+}
+
+/* ---- Valores sugeridos a partir do último treino ---- */
+function sugestaoExercicio(e, serie, x){
+  const base = e.tipo === 'iso'
+    ? { segundos: e.tempo }
+    : (e.tipo === 'peso' ? { reps: e.repsMin, carga: e.carga } : { reps: e.repsMin });
+  const ajustar = (r, origem) => {
+    const s = Object.assign({}, base);
+    if (e.tipo === 'iso'){
+      if (r && r.segundos != null && Number.isFinite(Number(r.segundos))) s.segundos = Number(r.segundos);
+    } else {
+      if (r && r.reps != null && Number.isFinite(Number(r.reps))) s.reps = Number(r.reps);
+      if (e.tipo === 'peso' && r && r.carga != null && Number.isFinite(Number(r.carga))) s.carga = Number(r.carga);
+    }
+    s.origem = origem;
+    return s;
+  };
+  /* 1) série já feita deste exercício na sessão atual */
+  if (x && Array.isArray(x.registros)){
+    for (let i = x.registros.length - 1; i >= 0; i--){
+      const r = x.registros[i];
+      if (r.nome === e.nome) return ajustar(r, 'serie');
+    }
+  }
+  /* 2) última série registrada deste exercício no histórico (mais recente primeiro) */
+  for (let i = 0; i < app.historico.length; i++){
+    const regs = (app.historico[i].registros || []).filter(r => r.nome === e.nome);
+    if (regs.length) return ajustar(regs[regs.length - 1], 'anterior');
+  }
+  return ajustar(null, '');
+}
+function ultimoResumoExercicio(nome){
+  for (let i = 0; i < app.historico.length; i++){
+    const regs = (app.historico[i].registros || []).filter(r => r.nome === nome);
+    if (regs.length) return descRegistro(regs[regs.length - 1]);
+  }
+  return '';
+}
+
+/* ---- Estatísticas e evolução ---- */
+function inicioDaSemana(d){
+  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const dia = (x.getDay() + 6) % 7;   // segunda = 0
+  x.setDate(x.getDate() - dia);
+  return x;
+}
+function calcularEstatisticas(){
+  const hist = Array.isArray(app.historico) ? app.historico : [];
+  const tot = { treinos: hist.length, duracao: 0, series: 0, reps: 0, volume: 0 };
+  const porLetra = {};
+  const mapaSemanas = {};
+  const mapaPrs = {};
+  hist.forEach(s => {
+    tot.duracao += Number(s.duracao) || 0;
+    porLetra[s.letra] = (porLetra[s.letra] || 0) + 1;
+    const seg = inicioDaSemana(new Date(s.data || Date.now()));
+    const chave = seg.getTime();
+    const sem = mapaSemanas[chave] || (mapaSemanas[chave] = { inicio: chave, volume: 0, treinos: 0, series: 0 });
+    sem.treinos++;
+    (s.registros || []).forEach(r => {
+      const reps = Number(r.reps) || 0;
+      const carga = Number(r.carga) || 0;
+      const segs = Number(r.segundos) || 0;
+      const vol = reps * carga;
+      tot.series++; sem.series++;
+      tot.reps += reps;
+      tot.volume += vol; sem.volume += vol;
+      if (!r.nome) return;
+      const p = mapaPrs[r.nome] || (mapaPrs[r.nome] = { nome:r.nome, maxCarga:0, repsNaCarga:0, maxReps:0, maxSeg:0, data:0 });
+      if (r.carga != null && carga > 0 && (carga > p.maxCarga || (carga === p.maxCarga && reps > p.repsNaCarga))){
+        p.maxCarga = carga; p.repsNaCarga = reps; p.data = s.data || p.data;
+      }
+      if (r.reps != null && reps > p.maxReps){ p.maxReps = reps; p.data = s.data || p.data; }
+      if (r.segundos != null && segs > p.maxSeg){ p.maxSeg = segs; p.data = s.data || p.data; }
+    });
+  });
+  const hojeSeg = inicioDaSemana(new Date());
+  const semanas = [];
+  for (let i = 5; i >= 0; i--){
+    const d = new Date(hojeSeg.getFullYear(), hojeSeg.getMonth(), hojeSeg.getDate() - i * 7);
+    const key = d.getTime();
+    semanas.push(mapaSemanas[key] || { inicio:key, volume:0, treinos:0, series:0 });
+  }
+  const prs = Object.keys(mapaPrs).map(k => mapaPrs[k])
+    .filter(p => p.maxCarga > 0 || p.maxReps > 0 || p.maxSeg > 0)
+    .sort((a,b) => (b.data || 0) - (a.data || 0));
+  return { tot, porLetra, semanas, prs };
+}
+function descPr(p){
+  const partes = [];
+  if (p.maxCarga > 0) partes.push(p.maxCarga.toLocaleString('pt-BR') + ' kg' + (p.repsNaCarga ? ' × ' + p.repsNaCarga : ''));
+  else if (p.maxReps > 0) partes.push(p.maxReps + ' reps');
+  if (p.maxSeg > 0) partes.push(p.maxSeg + 's');
+  return partes.join(' · ');
+}
+function resumoEstatistico(){
+  const e = calcularEstatisticas();
+  return {
+    treinos: e.tot.treinos,
+    tempoTotalSegundos: e.tot.duracao,
+    series: e.tot.series,
+    reps: e.tot.reps,
+    volumeKg: Math.round(e.tot.volume),
+    porLetra: e.porLetra,
+    recordes: e.prs.map(p => ({
+      exercicio: p.nome,
+      maiorCargaKg: p.maxCarga || undefined,
+      repsNaMaiorCarga: p.maxCarga ? p.repsNaCarga : undefined,
+      maisReps: p.maxReps || undefined,
+      maisSegundos: p.maxSeg || undefined
+    })),
+    ultimasSemanas: e.semanas.map(s => ({
+      semanaInicio: new Date(s.inicio).toISOString().slice(0,10),
+      volumeKg: Math.round(s.volume),
+      treinos: s.treinos,
+      series: s.series
+    }))
+  };
 }
 
 /* ============================================================
@@ -539,27 +873,64 @@ function dadosIniciais(){
       D: { descricao:'Ombros e abdômen', exercicios:[] }
     },
     historico: [],
-    config: { tema:'gotico', som:true, vibracao:true, dispensado:{} }
+    config: {
+      tema:'gotico', som:true, vibracao:true, voz:true,
+      trocaApos: TROCA_APOS_PADRAO,
+      formato: { id:'abcd-ul', nome:'ABCD · Superior / Inferior 2x', letras:['A','B','C','D'] },
+      onboardingFeito:false,
+      dispensado:{}
+    }
   };
 }
 
 function normalizarApp(d){
   const base = dadosIniciais();
-  if (!d || typeof d !== 'object') return base;
+  if (!d || typeof d !== 'object' || Array.isArray(d)) return base;
+
+  const cfgIn = (d.config && typeof d.config === 'object') ? d.config : {};
+
+  /* Letras ativas: formato salvo > chaves existentes em treinos > A–D */
+  let letras = [];
+  if (cfgIn.formato && Array.isArray(cfgIn.formato.letras)) letras = sanitizarLetras(cfgIn.formato.letras);
+  if (!letras.length && d.treinos && typeof d.treinos === 'object' && !Array.isArray(d.treinos)){
+    letras = LETRAS_MAX.filter(l => Object.prototype.hasOwnProperty.call(d.treinos, l));
+  }
+  if (!letras.length) letras = ['A','B','C','D'];
+
+  let formato;
+  if (cfgIn.formato && typeof cfgIn.formato === 'object'){
+    const mod = modeloPorId(cfgIn.formato.id);
+    formato = {
+      id: (cfgIn.formato.id || 'personalizado').toString(),
+      nome: mod ? mod.nome : (cfgIn.formato.nome || 'Personalizado').toString(),
+      letras: letras
+    };
+  } else {
+    /* Dados antigos (sem formato salvo): preserva as letras que já existem */
+    formato = { id:'personalizado', nome:'Personalizado', letras: letras };
+  }
 
   const out = {
     treinos: {},
     historico: [],
-    config: Object.assign({}, base.config, d.config || {})
+    config: {
+      tema: TEMAS.some(t => t.id === cfgIn.tema) ? cfgIn.tema : 'gotico',
+      som: cfgIn.som !== false,
+      vibracao: cfgIn.vibracao !== false,
+      voz: cfgIn.voz !== false,
+      trocaApos: Math.min(TROCA_APOS_MAX, Math.max(TROCA_APOS_MIN, Math.round(num(cfgIn.trocaApos, TROCA_APOS_PADRAO)))),
+      onboardingFeito: typeof cfgIn.onboardingFeito === 'boolean' ? cfgIn.onboardingFeito : true,
+      formato: formato,
+      dispensado: Object.assign({}, (cfgIn.dispensado && typeof cfgIn.dispensado === 'object') ? cfgIn.dispensado : {})
+    }
   };
-  out.config.dispensado = Object.assign({}, (d.config && d.config.dispensado) || {});
 
-  LETRAS.forEach(l => {
+  letras.forEach(l => {
     const t = d.treinos && d.treinos[l];
-    if (Array.isArray(t)) {
+    if (Array.isArray(t)){
       out.treinos[l] = { descricao:'', exercicios: t.map(normEx) };
-    } else if (t && Array.isArray(t.exercicios)) {
-      out.treinos[l] = { descricao:(t.descricao||'').toString(), exercicios: t.exercicios.map(normEx) };
+    } else if (t && typeof t === 'object' && Array.isArray(t.exercicios)){
+      out.treinos[l] = { descricao:(t.descricao || '').toString(), exercicios: t.exercicios.map(normEx) };
     } else {
       out.treinos[l] = { descricao:'', exercicios:[] };
     }
@@ -569,13 +940,72 @@ function normalizarApp(d){
     out.historico = d.historico.filter(h => h && h.letra).map(h => ({
       id: h.id || uid(),
       data: h.data || Date.now(),
-      letra: LETRAS.indexOf(h.letra) >= 0 ? h.letra : 'A',
+      letra: LETRAS_MAX.indexOf(h.letra) >= 0 ? h.letra : 'A',
       duracao: Number(h.duracao) || 0,
       registros: Array.isArray(h.registros) ? h.registros : [],
       pendentes: Array.isArray(h.pendentes) ? h.pendentes : []
     }));
   }
   return out;
+}
+
+/* ---- Troca de formato (onboarding e Ajustes) ---- */
+function descricoesDoModelo(id, dias){
+  const mod = modeloPorId(id);
+  const out = [];
+  for (let i = 0; i < dias; i++) out.push(mod && mod.dias[i] ? mod.dias[i] : '');
+  return out;
+}
+function aplicarFormato(id, dias, ehOnboarding){
+  dias = Math.min(LETRAS_MAX.length, Math.max(1, Math.round(num(dias, 4))));
+  const letras = LETRAS_MAX.slice(0, dias);
+  const atualLetras = letrasAtivas();
+  const mod = modeloPorId(id);
+
+  if (!ehOnboarding){
+    const saindo = atualLetras.filter(l => letras.indexOf(l) < 0);
+    if (saindo.length){
+      const comExercicios = saindo.filter(l => app.treinos[l] && app.treinos[l].exercicios.length);
+      const extra = comExercicios.length
+        ? `\n\nOs treinos ${comExercicios.join(', ')} têm exercícios e serão removidos das fichas.`
+        : '';
+      if (!confirm(`Mudar o formato para ${rotuloLetras(letras)}?${extra}\nO histórico não é apagado.`)) return false;
+    }
+  }
+
+  const descs = descricoesDoModelo(id, dias);
+  const novos = {};
+  letras.forEach((l, i) => {
+    const atual = app.treinos[l];
+    if (ehOnboarding){
+      /* mantém exercícios que já existam (ex.: treino de exemplo) e aplica a descrição do modelo */
+      novos[l] = {
+        descricao: descs[i] || (atual && atual.descricao) || '',
+        exercicios: atual ? atual.exercicios : []
+      };
+    } else if (atual){
+      novos[l] = { descricao: atual.descricao || descs[i] || '', exercicios: atual.exercicios || [] };
+    } else {
+      novos[l] = { descricao: descs[i] || '', exercicios: [] };
+    }
+  });
+  app.treinos = novos;
+  app.config.formato = {
+    id: mod ? mod.id : 'personalizado',
+    nome: mod ? mod.nome : 'Personalizado',
+    letras: letras
+  };
+  app.config.onboardingFeito = true;
+  salvarApp();
+  return true;
+}
+function letrasDoHistorico(){
+  const set = letrasAtivas().slice();
+  (app.historico || []).forEach(h => {
+    if (LETRAS_MAX.indexOf(h.letra) >= 0 && set.indexOf(h.letra) < 0) set.push(h.letra);
+  });
+  set.sort((a,b) => LETRAS_MAX.indexOf(a) - LETRAS_MAX.indexOf(b));
+  return set;
 }
 
 function carregar(){
@@ -646,6 +1076,7 @@ function liberarWakeLock(){
 ============================================================ */
 let actx = null;
 let busComp = null;
+let nodesAgendados = [];
 
 function ac(){
   try {
@@ -655,6 +1086,8 @@ function ac(){
       actx = new C();
     }
     if (actx.state === 'suspended') actx.resume();
+    /* Toca como mídia: sai junto com a música e não muda no modo silencioso (iOS) */
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e){}
     return actx;
   } catch(e){ return null; }
 }
@@ -673,7 +1106,7 @@ function bus(){
   }
   return busComp || c.destination;
 }
-function tom(freq, dur, tipo, vol, ataque){
+function tom(freq, dur, tipo, vol, ataque, atraso){
   if (!app.config.som) return;
   const c = ac(); if (!c) return;
   const dest = bus(); if (!dest) return;
@@ -681,7 +1114,8 @@ function tom(freq, dur, tipo, vol, ataque){
     const o = c.createOscillator(), g = c.createGain();
     o.type = tipo || 'square';
     o.frequency.value = freq;
-    const t = c.currentTime;
+    const atrasoOk = Math.max(0, Number(atraso) || 0);
+    const t = c.currentTime + atrasoOk;
     const atk = ataque == null ? 0.003 : ataque;
     const v   = vol == null ? 0.40 : vol;
     g.gain.setValueAtTime(0.0001, t);
@@ -689,38 +1123,124 @@ function tom(freq, dur, tipo, vol, ataque){
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g); g.connect(dest);
     o.start(t); o.stop(t + dur + 0.03);
+    if (atrasoOk > 0.02){
+      nodesAgendados.push(o);
+      o.onended = () => {
+        const i = nodesAgendados.indexOf(o);
+        if (i >= 0) nodesAgendados.splice(i, 1);
+        try { g.disconnect(); } catch(e){}
+      };
+    }
   } catch(e){}
 }
+function cancelarAgendados(){
+  nodesAgendados.forEach(o => {
+    try { o.stop(); } catch(e){}
+    try { o.disconnect(); } catch(e){}
+  });
+  nodesAgendados = [];
+}
+/* Sino sintetizado: fundamental + harmônicos suaves, som mais "de igreja" que bipe */
+function sino(freq, dur, vol, atraso){
+  tom(freq, dur, 'triangle', vol, 0.004, atraso);
+  tom(freq * 2, dur * 0.5, 'sine', vol * 0.28, 0.004, atraso);
+  tom(freq * 4, dur * 0.22, 'sine', vol * 0.09, 0.003, atraso);
+}
 function somTick(){ tom(1100, 0.08, 'square', 0.32); }
-function somAviso10(){ tom(760, 0.16, 'square', 0.45); }
-function somContagemFinal(n){
-  const vol = 0.45 + (5 - n) * 0.04;
-  const rep = n <= 2 ? 3 : 2;
-  for (let i = 0; i < rep; i++){
-    setTimeout(() => tom(1200, 0.08, 'square', vol), i * 110);
-  }
+
+/* Aviso de 10 segundos: dois sinos descendo */
+function agendarAviso10(atraso){
+  const a = atraso || 0;
+  sino(880, 0.34, 0.58, a);
+  sino(659.25, 0.62, 0.60, a + 0.18);
 }
-function somInicio(){
-  tom(520, 0.12, 'triangle', 0.38);
-  setTimeout(()=>tom(780, 0.14, 'triangle', 0.38), 100);
+function somAviso10(){ agendarAviso10(0); }
+
+/* Contagem 5..1: sino curto, subindo de tom a cada segundo */
+const NOTAS_CONTAGEM = { 5:783.99, 4:880, 3:987.77, 2:1046.5, 1:1174.66 };
+function agendarContagemFinal(n, atraso){
+  const a = atraso || 0;
+  const f = NOTAS_CONTAGEM[n] || 880;
+  sino(f, 0.22, 0.58, a);
+  tom(f * 2.99, 0.05, 'square', 0.10, 0.002, a);
+  if (n <= 2) sino(f, 0.16, 0.36, a + 0.085);
 }
-function somFim(){
-  const ciclo = () => {
-    tom(880, 0.18, 'square', 0.55);
-    setTimeout(()=>tom(880, 0.18, 'square', 0.55), 210);
-    setTimeout(()=>tom(1320, 0.32, 'square', 0.62), 420);
+function somContagemFinal(n){ agendarContagemFinal(n, 0); }
+
+/* Descanso terminou: arpejo brilhante repetido */
+function agendarFim(atraso){
+  const a = atraso || 0;
+  const frase = (d) => {
+    sino(523.25, 0.30, 0.60, d);
+    sino(659.25, 0.30, 0.60, d + 0.12);
+    sino(783.99, 0.34, 0.62, d + 0.24);
+    sino(1046.5, 0.85, 0.70, d + 0.38);
+    sino(1318.5, 0.55, 0.28, d + 0.38);
   };
-  ciclo();
-  setTimeout(ciclo, 900);
-  setTimeout(ciclo, 1800);
+  frase(a);
+  frase(a + 1.05);
+}
+function somFim(){ agendarFim(0); }
+
+/* Treino concluído: fanfarra mais longa, com acorde final */
+function agendarTreinoConcluido(atraso){
+  const a = atraso || 0;
+  const frase = (d, final) => {
+    sino(392, 0.32, 0.56, d);
+    sino(523.25, 0.32, 0.58, d + 0.14);
+    sino(659.25, 0.34, 0.60, d + 0.28);
+    sino(783.99, 0.40, 0.62, d + 0.42);
+    sino(final ? 1046.5 : 783.99, 0.55, 0.66, d + 0.60);
+    sino(1318.5, 0.45, 0.30, d + 0.60);
+    if (final){
+      sino(523.25, 1.0, 0.40, d + 0.62);
+      sino(659.25, 1.0, 0.36, d + 0.62);
+    }
+  };
+  frase(a, false);
+  frase(a + 1.2, true);
+}
+function somTreinoConcluido(){ agendarTreinoConcluido(0); }
+
+function somInicio(){
+  sino(659.25, 0.30, 0.44, 0);
+  sino(783.99, 0.42, 0.40, 0.12);
 }
 function somPulo(){
-  tom(440, 0.10, 'triangle', 0.34);
-  setTimeout(()=>tom(330, 0.12, 'triangle', 0.34), 95);
+  sino(587.33, 0.18, 0.34, 0);
+  sino(440, 0.24, 0.32, 0.09);
 }
 function vib(p){
   if (!app.config.vibracao) return;
   if (navigator.vibrate) { try { navigator.vibrate(p); } catch(e){} }
+}
+function falar(texto){
+  if (!app.config.som || !app.config.voz) return;
+  try {
+    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
+    const u = new SpeechSynthesisUtterance(texto);
+    u.lang = 'pt-BR';
+    u.rate = 1.08;
+    u.pitch = 1;
+    u.volume = 1;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  } catch(e){}
+}
+function anunciar(texto){
+  const el = document.getElementById('aviso-vivo');
+  if (!el) return;
+  el.textContent = '';
+  setTimeout(() => { el.textContent = texto; }, 30);
+}
+function calarVoz(){ try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch(e){} }
+function testarSom(){
+  if (!app.config.som) return;
+  ac();
+  somInicio();
+  agendarAviso10(0.55);
+  agendarFim(1.5);
+  if (app.config.voz) setTimeout(() => falar('Faltam dez segundos. Descanso terminado.'), 1500);
 }
 document.addEventListener('pointerdown', function despertar(){ ac(); }, { once:true });
 
@@ -732,6 +1252,25 @@ const CIRC   = 2 * Math.PI * R_ANEL;
 let timerId  = null;
 
 function pararTimer(){ if (timerId){ clearInterval(timerId); timerId = null; } }
+
+/* Agenda os sinos do descanso direto no relógio do áudio: tocam na hora certa
+   mesmo com a tela apagando ou o app em segundo plano (o intervalo só cuida da tela). */
+function agendarSonsDescanso(){
+  cancelarAgendados();
+  const x = ui.exec;
+  if (!x || x.fase !== 'descanso' || !x.restEndsAt) return;
+  if (!app.config.som) return;
+  const c = ac(); if (!c) return;
+  const restante = (x.restEndsAt - Date.now()) / 1000;
+  const at = (segAntes) => restante - segAntes;
+  if (x.restTotal >= 10 && at(10) > 0.2) agendarAviso10(at(10));
+  for (let n = 5; n >= 1; n--){
+    const a = at(n);
+    if (a > 0.1) agendarContagemFinal(n, a);
+  }
+  const aFim = at(0);
+  if (aFim > 0.05) agendarFim(aFim);
+}
 
 function iniciarDescanso(seg){
   const x = ui.exec;
@@ -745,6 +1284,7 @@ function iniciarDescanso(seg){
   somInicio();
   vib(70);
   iniciarTimer();
+  agendarSonsDescanso();
 }
 
 function iniciarTimer(){
@@ -762,11 +1302,13 @@ function iniciarTimer(){
     if (rest !== ultimoSeg){
       ultimoSeg = rest;
       if (rest === 10){
-        somAviso10();
         vib(60);
+        anunciar('Faltam 10 segundos de descanso.');
+        falar('Faltam dez segundos.');
       } else if (rest >= 1 && rest <= 5){
-        somContagemFinal(rest);
         vib([50, 40, 50]);
+        anunciar(rest === 1 ? 'Falta 1 segundo.' : 'Faltam ' + rest + ' segundos.');
+        if (rest === 3) falar('Três segundos.');
       }
       atualizarTimerDOM();
     }
@@ -802,10 +1344,13 @@ function atualizarTimerDOM(){
 }
 
 function encerrarDescanso(){
-  somFim();
-  vib([220, 100, 220, 100, 220]);
   const x = ui.exec;
   if (!x) return;
+  const treino = app.treinos[x.letra];
+  const prox = treino && x.fila.length ? treino.exercicios[x.fila[0]] : null;
+  vib([220, 100, 220, 100, 220]);
+  anunciar(prox ? 'Descanso terminado. Próximo: ' + prox.nome + '.' : 'Descanso terminado.');
+  falar(prox ? 'Descanso terminado. Próximo: ' + prox.nome + '.' : 'Descanso terminado.');
   x.fase = 'ativa';
   x.restante = 0;
   x.restEndsAt = 0;
@@ -814,6 +1359,8 @@ function encerrarDescanso(){
 }
 function pularDescanso(){
   pararTimer();
+  cancelarAgendados();
+  calarVoz();
   if (!ui.exec) return;
   ui.exec.fase = 'ativa';
   ui.exec.restante = 0;
@@ -828,6 +1375,7 @@ function addTempo(seg){
   x.restante = Math.max(1, Math.ceil((x.restEndsAt - Date.now()) / 1000));
   x.restTotal = Math.max(x.restTotal, x.restante);
   salvarSessao();
+  agendarSonsDescanso();
   atualizarTimerDOM();
 }
 
@@ -836,32 +1384,56 @@ function addTempo(seg){
 ============================================================ */
 function render(){
   document.documentElement.dataset.tema = app.config.tema || 'gotico';
+  const metaTema = document.querySelector('meta[name="theme-color"]');
+  if (metaTema) metaTema.setAttribute('content', TEMA_COR[app.config.tema] || TEMA_COR.gotico);
   const appEl = document.getElementById('app');
   let html = '';
   switch (ui.tela){
-    case 'treino':    html = telaTreino();    break;
-    case 'exec':      html = telaExec();      break;
-    case 'historico': html = telaHistorico(); break;
-    case 'config':    html = telaConfig();    break;
-    default:          html = telaHome();
+    case 'onboarding': html = telaEscolhaFormato(true);  break;
+    case 'formato':    html = telaEscolhaFormato(false); break;
+    case 'treino':     html = telaTreino();     break;
+    case 'exec':       html = telaExec();       break;
+    case 'historico':  html = telaHistorico();  break;
+    case 'config':     html = telaConfig();     break;
+    default:           html = telaHome();
   }
   appEl.innerHTML = html;
   window.scrollTo(0, 0);
 }
 
 /* ---------------- HOME ---------------- */
+function blocoInstalar(){
+  if (ehStandalone() || ui.instalarDispensado) return '';
+  return `
+    <div class="instalar">
+      <div class="instalar-txt">
+        <div class="instalar-titulo">Use como aplicativo</div>
+        <div class="instalar-sub">${ui.temPromptInstalar
+          ? 'Instale para abrir em tela cheia, sem a barra do navegador.'
+          : 'Adicione à tela inicial para abrir em tela cheia, sem a barra do navegador.'}</div>
+      </div>
+      <div class="instalar-acoes">
+        <button class="btn-instalar" onclick="instalarApp()">Instalar app</button>
+        <button class="btn-fechar" onclick="dispensarInstalar()">depois</button>
+      </div>
+    </div>`;
+}
+
 function telaHome(){
+  const letras = letrasAtivas();
   const totalHist = app.historico.length;
   return `
     <header>
       <h1>Treinos</h1>
-      <button class="icon-btn" onclick="abrirHistorico()" title="Histórico">☰</button>
-      <button class="icon-btn" onclick="abrirConfig()" title="Configurações">⚙</button>
+      <button class="icon-btn" onclick="abrirHistorico()" title="Histórico" aria-label="Abrir histórico e evolução">☰</button>
+      <button class="icon-btn" onclick="abrirConfig()" title="Ajustes" aria-label="Abrir ajustes">⚙</button>
     </header>
 
+    ${blocoInstalar()}
+
     <div class="grid">
-      ${LETRAS.map(l => {
-        const t = app.treinos[l];
+      ${letras.map(l => {
+        const t = app.treinos[l] || { descricao:'', exercicios:[] };
         const n = t.exercicios.length;
         const execs = contagemLetra(l);
         const troca = precisaTrocar(l);
@@ -876,12 +1448,144 @@ function telaHome(){
       }).join('')}
     </div>
 
+    ${letras.length < LETRAS_MAX.length
+      ? `<button class="btn-add-treino" onclick="adicionarTreino()">+ Adicionar treino ${LETRAS_MAX[letras.length]}</button>`
+      : ''}
+
     <p class="rodape">
-      ${totalHist
+      ${rotuloLetras(letras)} · ${totalHist
         ? totalHist + (totalHist === 1 ? ' treino no histórico' : ' treinos no histórico')
         : 'Nenhum treino registrado ainda'}
     </p>
   `;
+}
+
+/* ---------------- ESCOLHA DE FORMATO (onboarding e Ajustes) ---------------- */
+function modelosDoDia(dias){
+  return MODELOS_FORMATO.filter(m => m.dias.length === dias);
+}
+function rotuloModeloEscolhido(){
+  const mod = modeloPorId(ui.onbModelo);
+  const letras = LETRAS_MAX.slice(0, ui.onbDias);
+  if (!mod || mod.dias.length !== ui.onbDias) return 'Montar do meu jeito (' + letras.join('') + ')';
+  return mod.nome;
+}
+function telaEscolhaFormato(onboarding){
+  const dias = Math.min(LETRAS_MAX.length, Math.max(1, Math.round(num(ui.onbDias, 4))));
+  const modelos = modelosDoDia(dias);
+  if (!modelos.some(m => m.id === ui.onbModelo)) ui.onbModelo = modelos.length ? modelos[0].id : 'personalizado';
+  const letras = LETRAS_MAX.slice(0, dias);
+  const atual = !onboarding ? letrasAtivas() : null;
+
+  const cards = modelos.map(m => {
+    const ativo = ui.onbModelo === m.id;
+    return `<button type="button" class="formato-card ${ativo ? 'ativo' : ''}" data-formato="${m.id}" onclick="escolherModelo('${m.id}')" aria-pressed="${ativo}">
+      <span class="formato-selo">${LETRAS_MAX.slice(0, m.dias.length).join('')}</span>
+      <span class="formato-info">
+        <span class="formato-nome">${m.nome}</span>
+        <span class="formato-sub">${m.resumo}</span>
+      </span>
+      <span class="formato-check" aria-hidden="true">✓</span>
+    </button>`;
+  }).join('');
+
+  const ativoCustom = ui.onbModelo === 'personalizado';
+  const cardCustom = `<button type="button" class="formato-card ${ativoCustom ? 'ativo' : ''}" data-formato="personalizado" onclick="escolherModelo('personalizado')" aria-pressed="${ativoCustom}">
+      <span class="formato-selo">${letras.join('')}</span>
+      <span class="formato-info">
+        <span class="formato-nome">Montar do meu jeito</span>
+        <span class="formato-sub">${dias === 1 ? 'Um treino livre' : dias + ' treinos livres'}, você define os nomes e exercícios de cada dia</span>
+      </span>
+      <span class="formato-check" aria-hidden="true">✓</span>
+    </button>`;
+
+  return `
+    <header>
+      ${onboarding ? '' : '<button class="icon-btn" onclick="voltarDoFormato()" title="Voltar" aria-label="Voltar">←</button>'}
+      <h1>${onboarding ? 'Bem-vindo ao Treino' : 'Formato de treino'}</h1>
+    </header>
+
+    ${onboarding ? `
+      <div class="onb-hero">
+        <p>Monte o app do seu jeito. Escolha quantos dias você treina na semana e como prefere dividir os treinos: o app cria as fichas com essas letras para você preencher.</p>
+      </div>
+      <div class="onb-passos">
+        <div class="onb-passo"><b>1</b><span>Escolha seu formato e adicione os exercícios de cada dia.</span></div>
+        <div class="onb-passo"><b>2</b><span>Durante o treino, o timer avisa quando o descanso está acabando.</span></div>
+        <div class="onb-passo"><b>3</b><span>Na próxima vez, os campos já vêm preenchidos com o que você fez no último treino.</span></div>
+      </div>` : `
+      <p class="dias-desc">Formato atual: <b>${esc(nomeFormatoAtual())}</b>. Mudar as letras mantém os treinos que continuarem e nunca apaga o histórico.</p>`}
+
+    <h2>Dias de treino na semana</h2>
+    <div class="dias-rolagem" role="group" aria-label="Dias de treino na semana">
+      ${LETRAS_MAX.map((_, i) => {
+        const n = i + 1;
+        return `<button type="button" class="dia-chip ${n === dias ? 'ativo' : ''}" onclick="escolherDias(${n})" aria-pressed="${n === dias}">
+          <b>${n}</b><span>${n === 1 ? 'dia' : 'dias'}</span>
+        </button>`;
+      }).join('')}
+    </div>
+
+    <h2>Divisão${dias === 1 ? '' : 'ões'} para ${rotuloLetras(letras)}</h2>
+    ${dias === 1 ? '<p class="dias-desc">Um dia só: use o treino livre para montar um full body ou o treino que quiser.</p>' : ''}
+    ${dias === 7 ? '<p class="dias-desc">Sete dias: o app cria de A até G para você distribuir os exercícios como preferir.</p>' : ''}
+    <div class="formatos" id="lista-formatos">
+      ${cards}${cardCustom}
+    </div>
+
+    <button class="btn primary onb-cta" id="btn-formato" onclick="${onboarding ? 'concluirOnboarding()' : 'aplicarFormatoEscolhido()'}">
+      ${onboarding ? 'Começar com ' : 'Aplicar '}<span id="btn-formato-nome">${esc(rotuloModeloEscolhido())}</span>
+    </button>
+    ${onboarding ? '<p class="dias-desc" style="text-align:center;margin-top:12px">Você pode mudar isso depois em Ajustes.</p>' : ''}
+  `;
+}
+function escolherDias(n){
+  ui.onbDias = Math.min(LETRAS_MAX.length, Math.max(1, Math.round(num(n, 4))));
+  const modelos = modelosDoDia(ui.onbDias);
+  ui.onbModelo = modelos.length ? modelos[0].id : 'personalizado';
+  render();
+}
+function escolherModelo(id){
+  if (id !== 'personalizado' && !modeloPorId(id)) return;
+  ui.onbModelo = id;
+  document.querySelectorAll('.formato-card').forEach(el => {
+    const ativo = el.getAttribute('data-formato') === id;
+    el.classList.toggle('ativo', ativo);
+    el.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+  });
+  const nome = document.getElementById('btn-formato-nome');
+  if (nome) nome.textContent = rotuloModeloEscolhido();
+}
+function concluirOnboarding(){
+  if (!aplicarFormato(ui.onbModelo, ui.onbDias, true)) return;
+  ui.tela = 'home';
+  render();
+}
+function abrirFormato(){
+  ui.onbDias = letrasAtivas().length;
+  const modelos = modelosDoDia(ui.onbDias);
+  const atualId = app.config.formato && app.config.formato.id;
+  ui.onbModelo = modelos.some(m => m.id === atualId) ? atualId : (modelos.length ? modelos[0].id : 'personalizado');
+  ui.tela = 'formato';
+  render();
+}
+function voltarDoFormato(){
+  ui.tela = 'config';
+  render();
+}
+function aplicarFormatoEscolhido(){
+  if (!aplicarFormato(ui.onbModelo, ui.onbDias, false)) return;
+  ui.tela = 'home';
+  render();
+}
+function adicionarTreino(){
+  const letras = letrasAtivas();
+  if (letras.length >= LETRAS_MAX.length){ alert('O limite é de 7 treinos (A até G).'); return; }
+  const nova = LETRAS_MAX[letras.length];
+  app.treinos[nova] = { descricao:'', exercicios:[] };
+  app.config.formato = { id:'personalizado', nome:'Personalizado', letras: letras.concat(nova) };
+  salvarApp();
+  render();
 }
 
 /* ---------------- TREINO ---------------- */
@@ -896,7 +1600,7 @@ function telaTreino(){
 
   return `
     <header>
-      <button class="icon-btn" onclick="irHome()">←</button>
+      <button class="icon-btn" onclick="irHome()" title="Voltar" aria-label="Voltar para os treinos">←</button>
       <h1>Treino ${l}</h1>
     </header>
 
@@ -925,7 +1629,9 @@ function telaTreino(){
     }
 
     ${t.exercicios.length
-      ? t.exercicios.map((e,i) => `
+      ? t.exercicios.map((e,i) => {
+          const ultimo = ultimoResumoExercicio(e.nome);
+          return `
         <div class="item">
           <div class="item-info">
             <div class="item-nome">
@@ -935,11 +1641,13 @@ function telaTreino(){
               ${e.tipo === 'corpo' ? '<span class="tag-tec">CORPO</span>' : ''}
             </div>
             <div class="item-sub">${resumoExercicio(e)}</div>
+            ${ultimo ? `<div class="item-ultimo">↺ Último: ${esc(ultimo)}</div>` : ''}
             ${e.dica ? `<div class="item-dica">“${esc(e.dica)}”</div>` : ''}
           </div>
-          <button class="mini-btn" onclick="editarExercicio(${i})" title="Editar">✎</button>
-          <button class="mini-btn del" onclick="excluirExercicio(${i})" title="Excluir">✕</button>
-        </div>`).join('')
+          <button class="mini-btn" onclick="editarExercicio(${i})" title="Editar" aria-label="Editar ${esc(e.nome)}">✎</button>
+          <button class="mini-btn del" onclick="excluirExercicio(${i})" title="Excluir" aria-label="Excluir ${esc(e.nome)}">✕</button>
+        </div>`;
+        }).join('')
       : `<p class="vazio">Nenhum exercício ainda.<br>Adicione o primeiro abaixo.</p>`
     }
 
@@ -1086,7 +1794,7 @@ function telaExec(){
   const restantes = x.fila.length;
 
   const bannerSkip = (ui.skipFeedback && (Date.now() - ui.skipFeedback.ts < 4200))
-    ? `<div class="toast-pulo">${
+    ? `<div class="toast-pulo" role="status">${
         ui.skipFeedback.tipo === 'ir'
           ? `↪ Indo para: <b>${esc(ui.skipFeedback.nome)}</b> — o anterior vai para o fim da fila.`
           : `⏭ Pulado: <b>${esc(ui.skipFeedback.nome)}</b> — volta para a fila e você faz depois.`
@@ -1094,7 +1802,7 @@ function telaExec(){
     : '';
 
   const bannerRetomado = (ui.retomadoEm && (Date.now() - ui.retomadoEm < 6000))
-    ? `<div class="toast-retomado">Sessão retomada de onde você parou.</div>`
+    ? `<div class="toast-retomado" role="status">Sessão retomada de onde você parou.</div>`
     : '';
 
   /* ---- Descanso ---- */
@@ -1103,7 +1811,7 @@ function telaExec(){
     const off  = CIRC * (1 - frac);
     return `
       <header>
-        <button class="icon-btn" onclick="sairTreino()">✕</button>
+        <button class="icon-btn" onclick="sairTreino()" title="Encerrar treino" aria-label="Encerrar ou sair do treino">✕</button>
         <h1>Treino ${x.letra}</h1>
       </header>
 
@@ -1139,34 +1847,48 @@ function telaExec(){
   }
 
   /* ---- Série ativa ---- */
+  const sug = sugestaoExercicio(e, serieAtual, x);
+  const vReps = esc(sug.reps != null ? sug.reps : e.repsMin);
+  const vCarga = esc(sug.carga != null ? sug.carga : e.carga);
+  const vTempo = esc(sug.segundos != null ? sug.segundos : e.tempo);
+  const resumoSug = descRegistro({
+    reps: e.tipo !== 'iso' ? sug.reps : undefined,
+    carga: e.tipo === 'peso' ? sug.carga : undefined,
+    segundos: e.tipo === 'iso' ? sug.segundos : undefined
+  });
+
   const inputs = (() => {
     if (e.tipo === 'iso'){
       return `<div class="inputs um">
         <label>Tempo (segundos)
-          <input id="in-tempo" type="number" inputmode="numeric" min="0" value="${e.tempo}">
+          <input id="in-tempo" type="number" inputmode="numeric" min="0" value="${vTempo}">
         </label>
       </div>`;
     }
     if (e.tipo === 'corpo'){
       return `<div class="inputs um">
         <label>Reps feitas
-          <input id="in-reps" type="number" inputmode="numeric" min="0" value="${e.repsMin}">
+          <input id="in-reps" type="number" inputmode="numeric" min="0" value="${vReps}">
         </label>
       </div>`;
     }
     return `<div class="inputs">
       <label>Reps feitas
-        <input id="in-reps" type="number" inputmode="numeric" min="0" value="${e.repsMin}">
+        <input id="in-reps" type="number" inputmode="numeric" min="0" value="${vReps}">
       </label>
       <label>Carga (kg)
-        <input id="in-carga" type="number" inputmode="decimal" min="0" step="0.5" value="${e.carga}">
+        <input id="in-carga" type="number" inputmode="decimal" min="0" step="0.5" value="${vCarga}">
       </label>
     </div>`;
   })();
 
+  const dicaPreenchimento = sug.origem
+    ? `<div class="input-dica">↺ <span>${sug.origem === 'serie' ? 'Igual à série anterior' : 'Do último treino'}: <b>${esc(resumoSug)}</b> · ajuste se precisar</span></div>`
+    : '';
+
   return `
     <header>
-      <button class="icon-btn" onclick="sairTreino()">✕</button>
+      <button class="icon-btn" onclick="sairTreino()" title="Encerrar treino" aria-label="Encerrar ou sair do treino">✕</button>
       <h1>Treino ${x.letra}</h1>
     </header>
 
@@ -1187,6 +1909,7 @@ function telaExec(){
       ${e.dica ? `<div class="dica"><div class="dica-t">Dica de execução</div><div class="dica-c">${esc(e.dica).replace(/\n/g,'<br>')}</div></div>` : ''}
 
       ${inputs}
+      ${dicaPreenchimento}
 
       <button class="btn primary" onclick="concluirSerie()">✓ Concluir série</button>
 
@@ -1217,62 +1940,129 @@ function agruparRegistros(regs){
 }
 
 /* ---------------- HISTÓRICO ---------------- */
+function fmtDiaMes(ts){
+  return new Date(ts).toLocaleDateString('pt-BR', { day:'2-digit', month:'2-digit' });
+}
 function telaHistorico(){
   const h = app.historico;
-  const stats = LETRAS.map(l => ({ l, n: h.filter(x => x.letra === l).length }));
+  const est = calcularEstatisticas();
+  const letras = letrasDoHistorico();
+  let filtro = ui.histFiltro || 'todos';
+  if (filtro !== 'todos' && (!letras.includes(filtro) || !(est.porLetra[filtro]))) filtro = 'todos';
+  ui.histFiltro = filtro;
+  const lista = filtro === 'todos' ? h : h.filter(x => x.letra === filtro);
+  const totalH = h.length;
+
+  /* Gráfico: volume (reps × carga) por semana; se ainda não há carga, mostra treinos por semana */
+  const temVolume = est.tot.volume > 0;
+  const valores = est.semanas.map(s => temVolume ? s.volume : s.treinos);
+  const maior = Math.max.apply(null, valores.concat([1]));
+  const hojeSeg = inicioDaSemana(new Date()).getTime();
+
+  const grafico = est.semanas.map((s, i) => {
+    const val = valores[i];
+    const pct = val > 0 ? Math.max(8, Math.round(val / maior * 100)) : 0;
+    const agora = s.inicio === hojeSeg;
+    const rot = fmtDiaMes(s.inicio);
+    const rotulo = temVolume ? fmtVolumeCurto(val) : (val ? val + (val === 1 ? ' treino' : ' treinos') : 'sem treino');
+    return `<div class="semana-col ${agora ? 'agora' : ''} ${val ? '' : 'zero'}" title="Semana de ${rot}: ${rotulo}">
+      <span class="semana-val">${val ? (temVolume ? fmtVolumeCurto(val) : val) : '–'}</span>
+      <span class="semana-trilha"><i class="semana-barra" style="height:${pct}%"></i></span>
+      <span class="semana-rot">${rot}</span>
+    </div>`;
+  }).join('');
 
   return `
     <header>
-      <button class="icon-btn" onclick="irHome()">←</button>
+      <button class="icon-btn" onclick="irHome()" title="Voltar" aria-label="Voltar para os treinos">←</button>
       <h1>Histórico</h1>
     </header>
 
-    <div class="stats">
-      ${stats.map(s => `<div class="stat"><div class="n">${s.n}</div><div class="l">${s.l}</div></div>`).join('')}
+    <h2>Resumo</h2>
+    <div class="stats resumo">
+      <div class="stat"><div class="n">${est.tot.treinos}</div><div class="l">Treinos</div></div>
+      <div class="stat"><div class="n">${fmtDur(est.tot.duracao)}</div><div class="l">Tempo treinado</div></div>
+      <div class="stat"><div class="n">${fmtVolume(est.tot.volume)}</div><div class="l">Volume total</div></div>
+      <div class="stat"><div class="n">${est.tot.series}</div><div class="l">Séries feitas</div></div>
     </div>
 
-    ${h.length ? h.map(x => {
-      const aberto = ui.histAberto === x.id;
-      const grupos = aberto ? agruparRegistros(x.registros) : [];
-      return `
-        <div class="hist-item">
-          <div class="hist-linha" onclick="toggleHist('${x.id}')">
-            <div class="hist-letra">${x.letra}</div>
-            <div class="hist-info">
-              <div class="hist-data">${fmtData(x.data)}</div>
-              <div class="hist-sub">${x.registros.length} série(s) · ${fmtDur(x.duracao)}${x.pendentes && x.pendentes.length ? ' · incompleto' : ''}</div>
-            </div>
-            <div class="hist-seta">${aberto ? '▴' : '▾'}</div>
-          </div>
-          ${aberto ? `<div class="hist-det">
-            ${grupos.map(g => `
-              <div class="grupo">
-                <div class="grupo-titulo">${esc(g.nome)}</div>
-                ${g.itens.map(r => `<div class="grupo-item"><span>${r.serie}ª série</span><span>${descRegistro(r)}${r.tecnica && TECNICAS[r.tecnica] ? ' · ' + TECNICAS[r.tecnica].curto : ''}</span></div>`).join('')}
-              </div>`).join('')}
-            ${x.pendentes && x.pendentes.length ? `<div class="pendentes">Não realizados: ${x.pendentes.map(esc).join(', ')}</div>` : ''}
-          </div>` : ''}
-        </div>`;
-    }).join('') : `<p class="vazio">Nenhum treino registrado ainda.<br>Conclua um treino para vê-lo aqui.</p>`}
+    ${totalH ? `
+      <h2>Evolução · últimas 6 semanas</h2>
+      <div class="semana-chart" role="img" aria-label="${temVolume ? 'Volume de carga por semana nas últimas 6 semanas' : 'Treinos por semana nas últimas 6 semanas'}">${grafico}</div>
+      <p class="semana-legenda">${temVolume
+        ? 'Barras em kg levantados por semana (repetições × carga). A destacada é a semana atual.'
+        : 'Ainda sem carga registrada: as barras mostram quantos treinos você fez por semana.'}</p>
 
-    ${h.length ? `<button class="btn danger" onclick="limparHistorico()">Apagar histórico</button>` : ''}
+      ${est.prs.length ? `
+        <h2>Recordes pessoais</h2>
+        <div class="pr-lista">
+          ${est.prs.map(p => `<div class="pr-item"><span class="pr-nome">${esc(p.nome)}</span><span class="pr-val">${esc(descPr(p))}</span></div>`).join('')}
+        </div>` : ''}
+
+      <h2>Sessões</h2>
+      <div class="filtros" role="group" aria-label="Filtrar sessões por treino">
+        <button type="button" class="chip ${filtro === 'todos' ? 'ativo' : ''}" onclick="filtrarHist('todos')" aria-pressed="${filtro === 'todos'}">Todos · ${totalH}</button>
+        ${letras.map(l => {
+          const n = est.porLetra[l] || 0;
+          if (!n) return '';
+          return `<button type="button" class="chip ${filtro === l ? 'ativo' : ''}" onclick="filtrarHist('${l}')" aria-pressed="${filtro === l}">${l} · ${n}</button>`;
+        }).join('')}
+      </div>
+
+      ${lista.length ? lista.map(x => {
+        const aberto = ui.histAberto === x.id;
+        const grupos = aberto ? agruparRegistros(x.registros) : [];
+        return `
+          <div class="hist-item">
+            <button type="button" class="hist-linha" onclick="toggleHist('${x.id}')" aria-expanded="${aberto}">
+              <span class="hist-letra">${x.letra}</span>
+              <span class="hist-info">
+                <span class="hist-data" style="display:block">${fmtData(x.data)}</span>
+                <span class="hist-sub" style="display:block">${x.registros.length} série(s) · ${fmtDur(x.duracao)}${x.pendentes && x.pendentes.length ? ' · incompleto' : ''}</span>
+              </span>
+              <span class="hist-seta" aria-hidden="true">${aberto ? '▴' : '▾'}</span>
+            </button>
+            ${aberto ? `<div class="hist-det">
+              ${grupos.map(g => `
+                <div class="grupo">
+                  <div class="grupo-titulo">${esc(g.nome)}</div>
+                  ${g.itens.map(r => `<div class="grupo-item"><span>${r.serie}ª série</span><span>${descRegistro(r)}${r.tecnica && TECNICAS[r.tecnica] ? ' · ' + TECNICAS[r.tecnica].curto : ''}</span></div>`).join('')}
+                </div>`).join('')}
+              ${x.pendentes && x.pendentes.length ? `<div class="pendentes">Não realizados: ${x.pendentes.map(esc).join(', ')}</div>` : ''}
+            </div>` : ''}
+          </div>`;
+      }).join('') : `<p class="vazio">Nenhuma sessão do treino ${esc(filtro)} nesse filtro.</p>`}
+    ` : `<p class="vazio">Nenhum treino registrado ainda.<br>Conclua um treino para ver sua evolução aqui.</p>`}
+
+    ${totalH ? `<button class="btn danger" onclick="limparHistorico()">Apagar histórico</button>` : ''}
   `;
 }
 
 /* ---------------- CONFIGURAÇÕES ---------------- */
 function telaConfig(){
   const c = app.config;
+  const formato = nomeFormatoAtual();
+  const letras = letrasAtivas();
   return `
     <header>
-      <button class="icon-btn" onclick="irHome()">←</button>
+      <button class="icon-btn" onclick="irHome()" title="Voltar" aria-label="Voltar para os treinos">←</button>
       <h1>Ajustes</h1>
     </header>
+
+    <h2>Formato de treino</h2>
+    <div class="card-ajuste">
+      <div class="txt">${esc(formato)}</div>
+      <div class="sub">${rotuloLetras(letras)}. As fichas da tela inicial seguem estas letras.</div>
+      <div class="acoes">
+        <button class="btn ghost" onclick="abrirFormato()">Alterar formato</button>
+      </div>
+    </div>
 
     <h2>Tema</h2>
     <div class="temas">
       ${TEMAS.map(t => `
-        <button class="tema-card ${c.tema === t.id ? 'ativo' : ''}" onclick="mudarTema('${t.id}')">
-          <div class="tema-paleta">
+        <button class="tema-card ${c.tema === t.id ? 'ativo' : ''}" onclick="mudarTema('${t.id}')" aria-pressed="${c.tema === t.id}" aria-label="Tema ${t.nome}: ${t.desc}">
+          <div class="tema-paleta" aria-hidden="true">
             ${t.cores.map(cor => `<i style="background:${cor}"></i>`).join('')}
           </div>
           <div class="tema-nome">${t.nome}</div>
@@ -1280,40 +2070,87 @@ function telaConfig(){
         </button>`).join('')}
     </div>
 
-    <h2>Timer</h2>
+    <h2>Timer e avisos</h2>
     <div class="opcao">
       <div>
-        <div class="txt">Som</div>
-        <div class="sub">Tique-taque e alarme no descanso</div>
+        <div class="txt">Som do timer</div>
+        <div class="sub">Sinos no descanso: aviso aos 10s, contagem 5 a 1 e alarme no fim</div>
       </div>
-      <div class="switch ${c.som ? 'on' : ''}" onclick="toggleConfig('som')"></div>
+      <button type="button" class="switch ${c.som ? 'on' : ''}" role="switch" aria-checked="${c.som}" aria-label="Som do timer" onclick="toggleConfig('som')"></button>
+    </div>
+    <div class="opcao">
+      <div>
+        <div class="txt">Voz em português</div>
+        <div class="sub">Fala o aviso de 10s, a contagem regressiva e o próximo exercício</div>
+      </div>
+      <button type="button" class="switch ${c.voz ? 'on' : ''}" role="switch" aria-checked="${c.voz}" aria-label="Voz em português nos avisos" onclick="toggleConfig('voz')"></button>
     </div>
     <div class="opcao">
       <div>
         <div class="txt">Vibração</div>
         <div class="sub">Se o aparelho suportar</div>
       </div>
-      <div class="switch ${c.vibracao ? 'on' : ''}" onclick="toggleConfig('vibracao')"></div>
+      <button type="button" class="switch ${c.vibracao ? 'on' : ''}" role="switch" aria-checked="${c.vibracao}" aria-label="Vibração nos avisos" onclick="toggleConfig('vibracao')"></button>
+    </div>
+    <button class="btn ghost btn-som" onclick="testarSom()" ${c.som ? '' : 'disabled'}>▶ Ouvir um exemplo</button>
+    <p class="dias-desc" style="margin:8px 2px 0">O som toca mesmo com a tela apagando. A voz usa o sintetizador do próprio aparelho e pode variar conforme o navegador.</p>
+
+    <h2>Sugestão de troca de ficha</h2>
+    <div class="card-ajuste">
+      <div class="ajuste-linha">
+        <div class="ajuste-txt">
+          <div class="txt">Trocar após</div>
+          <div class="sub">${c.trocaApos} treinos completos da mesma letra. Depois disso, a ficha ganha o selo TROCAR.</div>
+        </div>
+        <div class="stepper" role="group" aria-label="Quantidade de treinos antes de sugerir troca">
+          <button type="button" onclick="ajustarTroca(-1)" aria-label="Diminuir quantidade de treinos" ${c.trocaApos <= TROCA_APOS_MIN ? 'disabled' : ''}>−</button>
+          <b id="troca-valor" aria-live="polite">${c.trocaApos}</b>
+          <button type="button" onclick="ajustarTroca(1)" aria-label="Aumentar quantidade de treinos" ${c.trocaApos >= TROCA_APOS_MAX ? 'disabled' : ''}>+</button>
+        </div>
+      </div>
     </div>
 
-    <h2>Backup</h2>
-    <p style="font-size:12.5px;color:var(--muted);margin:0 0 4px">
-      Exporte antes de trocar de celular ou limpar o navegador.
-      O arquivo contém treinos, histórico e ajustes.
+    <h2>Backup e exportação</h2>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 4px;line-height:1.55">
+      Exporte só as fichas, só o histórico ou tudo. São arquivos JSON legíveis, com um guia dentro para você pedir uma análise a uma IA.
     </p>
-    <button class="btn primary" onclick="exportarBackup()">⬇ Baixar arquivo de backup</button>
-    <button class="btn ghost" onclick="copiarBackup()">⧉ Copiar backup</button>
-    <button class="btn ghost" onclick="document.getElementById('arquivo-backup').click()">⬆ Importar arquivo</button>
-    <input id="arquivo-backup" type="file" accept="application/json,.json"
-           style="display:none" onchange="importarArquivo(this)">
+    <div class="backup-cards">
+      <div class="backup-card">
+        <div class="backup-info"><b>Fichas</b><span>Formato atual e treinos ${letras.join(', ')} com seus exercícios.</span></div>
+        <div class="backup-btns">
+          <button class="btn-mini" onclick="exportarBackup('fichas')" aria-label="Baixar arquivo só das fichas">⬇ Baixar</button>
+          <button class="btn-mini ghost" onclick="copiarBackup('fichas')" aria-label="Copiar só as fichas">⧉ Copiar</button>
+        </div>
+      </div>
+      <div class="backup-card">
+        <div class="backup-info"><b>Histórico</b><span>Sessões registradas e resumo com volume, recordes e últimas semanas.</span></div>
+        <div class="backup-btns">
+          <button class="btn-mini" onclick="exportarBackup('historico')" aria-label="Baixar arquivo só do histórico">⬇ Baixar</button>
+          <button class="btn-mini ghost" onclick="copiarBackup('historico')" aria-label="Copiar só o histórico">⧉ Copiar</button>
+        </div>
+      </div>
+      <div class="backup-card">
+        <div class="backup-info"><b>Backup completo</b><span>Fichas, histórico e todos os ajustes para trocar de aparelho.</span></div>
+        <div class="backup-btns">
+          <button class="btn-mini" onclick="exportarBackup('completo')" aria-label="Baixar backup completo">⬇ Baixar</button>
+          <button class="btn-mini ghost" onclick="copiarBackup('completo')" aria-label="Copiar backup completo">⧉ Copiar</button>
+        </div>
+      </div>
+    </div>
 
-    <textarea id="backup-texto" placeholder="Cole aqui o conteúdo de um backup para restaurar…"></textarea>
-    <button class="btn ghost" onclick="importarTexto()">Restaurar do texto</button>
+    <div class="caixa-importar">
+      <div class="backup-info"><b>Importar backup</b><span>Reconhece automaticamente fichas, histórico ou backup completo, inclusive os antigos.</span></div>
+      <button class="btn ghost" onclick="document.getElementById('arquivo-backup').click()">⬆ Escolher arquivo</button>
+      <input id="arquivo-backup" type="file" accept="application/json,.json"
+             style="display:none" onchange="importarArquivo(this)">
+      <textarea id="backup-texto" aria-label="Conteúdo do backup para restaurar" placeholder="Ou cole aqui o conteúdo de um backup…"></textarea>
+      <button class="btn ghost" onclick="importarTexto()">Restaurar do texto colado</button>
+    </div>
 
     <h2>Zona de risco</h2>
     <button class="btn danger" onclick="apagarTudo()">Apagar todos os dados</button>
 
-    <p class="rodape">Treino · versão 2.4<br>Seus dados ficam salvos apenas neste aparelho.</p>
+    <p class="rodape">Treino · versão 3.0<br>Seus dados ficam salvos apenas neste aparelho.</p>
   `;
 }
 
@@ -1322,6 +2159,8 @@ function telaConfig(){
 ============================================================ */
 function irHome(){
   pararTimer();
+  cancelarAgendados();
+  calarVoz();
   liberarWakeLock();
   limparSessao();
   ui.tela = 'home';
@@ -1343,6 +2182,7 @@ function abrirHistorico(){
   pararTimer();
   ui.tela = 'historico';
   ui.histAberto = null;
+  ui.histFiltro = 'todos';
   render();
 }
 function abrirConfig(){
@@ -1486,13 +2326,13 @@ function concluirSerie(){
 
   if (e.tipo === 'iso'){
     const el = document.getElementById('in-tempo');
-    reg.segundos = el && el.value !== '' ? Number(el.value) : e.tempo;
+    reg.segundos = Math.max(0, Math.round(num(el ? el.value : '', e.tempo)));
   } else {
     const repsEl = document.getElementById('in-reps');
-    reg.reps = repsEl && repsEl.value !== '' ? Number(repsEl.value) : e.repsMin;
+    reg.reps = Math.max(0, Math.round(num(repsEl ? repsEl.value : '', e.repsMin)));
     if (e.tipo === 'peso'){
       const cargaEl = document.getElementById('in-carga');
-      reg.carga = cargaEl && cargaEl.value !== '' ? Number(cargaEl.value) : e.carga;
+      reg.carga = Math.max(0, num(cargaEl ? cargaEl.value : '', e.carga));
     }
   }
 
@@ -1531,6 +2371,8 @@ function pularExercicio(){
     return;
   }
   pararTimer();
+  cancelarAgendados();
+  calarVoz();
   rotacionarFila(1);
   x.fase = 'ativa';
   x.restante = 0; x.restEndsAt = 0;
@@ -1556,6 +2398,8 @@ function irParaExercicio(p){
   if (x.fase !== 'ativa' && x.fase !== 'descanso') return;
 
   pararTimer();
+  cancelarAgendados();
+  calarVoz();
   rotacionarFila(p);
   x.fase = 'ativa';
   x.restante = 0; x.restEndsAt = 0;
@@ -1578,6 +2422,8 @@ function finalizarTreino(){
   const x = ui.exec;
   if (!x) return;
   pararTimer();
+  cancelarAgendados();
+  calarVoz();
   liberarWakeLock();
 
   const dur = Math.round((Date.now() - x.inicio) / 1000);
@@ -1601,7 +2447,8 @@ function finalizarTreino(){
 
   salvarApp();
   limparSessao();
-  somFim();
+  somTreinoConcluido();
+  falar('Treino concluído.');
   vib([220, 100, 220, 100, 220]);
   render();
 }
@@ -1611,6 +2458,11 @@ function finalizarTreino(){
 ============================================================ */
 function toggleHist(id){
   ui.histAberto = (ui.histAberto === id) ? null : id;
+  render();
+}
+function filtrarHist(filtro){
+  ui.histFiltro = filtro || 'todos';
+  ui.histAberto = null;
   render();
 }
 function limparHistorico(){
@@ -1629,13 +2481,33 @@ function contagemLetra(l){
 function precisaTrocar(l){
   const n = contagemLetra(l);
   const disp = (app.config.dispensado && app.config.dispensado[l]) || 0;
-  return n >= 4 && n > disp;
+  const limite = Math.min(TROCA_APOS_MAX, Math.max(TROCA_APOS_MIN, Math.round(num(app.config.trocaApos, TROCA_APOS_PADRAO))));
+  return n >= limite && n > disp;
 }
 function dispensarTroca(l){
   app.config.dispensado = app.config.dispensado || {};
   app.config.dispensado[l] = contagemLetra(l);
   salvarApp();
   render();
+}
+function ajustarTroca(delta){
+  const atual = Math.min(TROCA_APOS_MAX, Math.max(TROCA_APOS_MIN, Math.round(num(app.config.trocaApos, TROCA_APOS_PADRAO))));
+  const novo = Math.min(TROCA_APOS_MAX, Math.max(TROCA_APOS_MIN, atual + (Number(delta) || 0)));
+  if (novo === atual) return;
+  app.config.trocaApos = novo;
+  salvarApp();
+  const val = document.getElementById('troca-valor');
+  if (!val) return;
+  val.textContent = novo;
+  const card = val.closest('.card-ajuste');
+  if (!card) return;
+  const sub = card.querySelector('.sub');
+  if (sub) sub.textContent = `${novo} treinos completos da mesma letra. Depois disso, a ficha ganha o selo TROCAR.`;
+  const botoes = card.querySelectorAll('.stepper button');
+  if (botoes.length === 2){
+    botoes[0].disabled = novo <= TROCA_APOS_MIN;
+    botoes[1].disabled = novo >= TROCA_APOS_MAX;
+  }
 }
 
 /* ============================================================
@@ -1649,12 +2521,19 @@ function mudarTema(id){
 function toggleConfig(chave){
   app.config[chave] = !app.config[chave];
   salvarApp();
-  if (app.config[chave] && chave === 'som'){ ac(); somInicio(); }
+  if (chave === 'som'){
+    if (app.config.som){ ac(); somInicio(); }
+    else { cancelarAgendados(); calarVoz(); }
+  }
+  if (chave === 'voz' && !app.config.voz) calarVoz();
   render();
 }
 function apagarTudo(){
   if (!confirm('Isso apaga treinos, histórico e ajustes. Continuar?')) return;
   if (!confirm('Tem certeza absoluta? Não há como desfazer sem um backup.')) return;
+  pararTimer();
+  cancelarAgendados();
+  calarVoz();
   liberarWakeLock();
   localStorage.removeItem(LS_KEY);
   localStorage.removeItem(LS_ANTIGO);
@@ -1664,43 +2543,139 @@ function apagarTudo(){
 }
 
 /* ============================================================
-   BACKUP
+   BACKUP (v3: completo, fichas ou histórico)
 ============================================================ */
-function pacoteBackup(){
-  return {
-    app: 'treino-academia',
-    versao: 2,
-    exportado: new Date().toISOString(),
-    dados: app
-  };
+function normalizarTipoBackup(tipo){
+  return (tipo === 'fichas' || tipo === 'historico') ? tipo : 'completo';
 }
 
-function exportarBackup(){
-  const txt = JSON.stringify(pacoteBackup(), null, 2);
+function guiaBackup(tipo){
+  const comum = {
+    aplicativo: 'Treino Academia (app de treino em pt-BR)',
+    como_usar: 'Use este JSON como fonte para analisar evolução, montar um resumo ou revisar as fichas de treino.',
+    unidades: {
+      carga: 'kg',
+      reps: 'repetições',
+      tempo: 'segundos',
+      descanso: 'segundos',
+      volume: 'reps × carga em kg'
+    }
+  };
+  const camposExercicio = 'nome; tipo (peso, corpo ou iso); series; repsMin; repsMax; carga; tempo; descanso; tecnica (vazio, drop, rest, bi, pico, piramide, negativa ou iso); dica';
+  if (tipo === 'fichas'){
+    return Object.assign({}, comum, {
+      tipo: 'fichas',
+      estrutura: {
+        formato: 'id, nome e letras ativas das fichas',
+        treinos: 'objeto com uma chave por letra ativa (A–G); cada treino tem descricao e exercicios[]',
+        camposExercicio: camposExercicio
+      },
+      dica: 'Para sugerir mudanças, considere o objetivo, a divisão por letras e os campos de cada exercício.'
+    });
+  }
+  if (tipo === 'historico'){
+    return Object.assign({}, comum, {
+      tipo: 'historico',
+      estrutura: {
+        formato: 'formato de treino ativo no momento da exportação',
+        historico: 'sessões da mais recente para a mais antiga; cada uma tem data (timestamp em ms), letra, duracao (s), registros[] e pendentes[]',
+        registros: 'cada série registrada tem nome do exercício, serie, reps, carga e/ou segundos e tecnica',
+        resumo: 'totais, contagem por letra, recordes pessoais (maior carga, mais reps, mais segundos) e últimas 6 semanas (volumeKg, treinos, series)'
+      },
+      dica: 'Para evolução, use o resumo e as sessões. Exercícios sem carga não somam volume.'
+    });
+  }
+  return Object.assign({}, comum, {
+    tipo: 'completo',
+    estrutura: {
+      app: 'estado completo do aplicativo',
+      treinos: 'fichas por letra ativa (A–G), com descricao e exercicios[]',
+      camposExercicio: camposExercicio,
+      historico: 'sessões da mais recente para a mais antiga, com registros[] e pendentes[]',
+      registros: 'cada série registrada tem nome do exercício, serie, reps, carga e/ou segundos e tecnica',
+      config: 'tema, som, voz, vibracao, trocaApos, onboardingFeito, formato e dispensado'
+    },
+    dica: 'Este arquivo também restaura o app em outro aparelho pela opção Importar backup.'
+  });
+}
+
+function pacoteBackup(tipo){
+  tipo = normalizarTipoBackup(tipo);
+  const formato = {
+    id: (app.config.formato && app.config.formato.id) || 'personalizado',
+    nome: nomeFormatoAtual(),
+    letras: letrasAtivas()
+  };
+  let dados;
+  if (tipo === 'fichas'){
+    dados = { formato: formato, treinos: app.treinos };
+  } else if (tipo === 'historico'){
+    dados = { formato: formato, historico: app.historico, resumo: resumoEstatistico() };
+  } else {
+    dados = { app: app };
+  }
+  /* cópia profunda: o pacote é um retrato do estado no momento da exportação */
+  return JSON.parse(JSON.stringify({
+    app: 'treino-academia',
+    tipo: tipo,
+    versao: 3,
+    exportado: new Date().toISOString(),
+    guiaIA: guiaBackup(tipo),
+    dados: dados
+  }));
+}
+
+function baixarJson(nome, txt){
   try {
     const blob = new Blob([txt], { type:'application/json' });
     const url  = URL.createObjectURL(blob);
     const a    = document.createElement('a');
     a.href = url;
-    a.download = 'treino-backup-' + new Date().toISOString().slice(0,10) + '.json';
+    a.download = nome;
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
+    return true;
   } catch(e){
-    alert('Não foi possível baixar o arquivo. Use "Copiar backup".');
+    return false;
   }
 }
 
-async function copiarBackup(){
-  const txt = JSON.stringify(pacoteBackup(), null, 2);
+function exportarBackup(tipo){
+  tipo = normalizarTipoBackup(tipo);
+  const txt = JSON.stringify(pacoteBackup(tipo), null, 2);
+  const prefixo = { completo:'treino-backup-completo-', fichas:'treino-fichas-', historico:'treino-historico-' }[tipo];
+  const nome = prefixo + new Date().toISOString().slice(0,10) + '.json';
+  if (!baixarJson(nome, txt)){
+    alert('Não foi possível baixar o arquivo. Use o botão Copiar ao lado.');
+  }
+}
+
+function copiarParaCaixa(txt){
+  const ta = document.getElementById('backup-texto');
+  if (!ta) return false;
+  ta.value = txt;
   try {
+    ta.focus();
+    ta.select();
+    if (document.execCommand && document.execCommand('copy')) return true;
+  } catch(e){}
+  return false;
+}
+
+async function copiarBackup(tipo){
+  tipo = normalizarTipoBackup(tipo);
+  const txt = JSON.stringify(pacoteBackup(tipo), null, 2);
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('sem clipboard');
     await navigator.clipboard.writeText(txt);
-    alert('Backup copiado. Cole num bloco de notas, e-mail ou nuvem.');
+    alert('Backup copiado. Cole num bloco de notas, e-mail, nuvem ou conversa com IA.');
   } catch(e){
-    const ta = document.getElementById('backup-texto');
-    if (ta){ ta.value = txt; ta.select(); }
-    alert('Não foi possível copiar automaticamente. O texto foi colocado na caixa abaixo — selecione e copie.');
+    const copiou = copiarParaCaixa(txt);
+    alert(copiou
+      ? 'Backup copiado. Cole num bloco de notas, e-mail, nuvem ou conversa com IA.'
+      : 'Não foi possível copiar automaticamente. O conteúdo foi colocado na caixa de importação abaixo — selecione e copie.');
   }
 }
 
@@ -1708,11 +2683,7 @@ function importarArquivo(input){
   const f = input.files && input.files[0];
   if (!f) return;
   const r = new FileReader();
-  r.onload = () => {
-    const ta = document.getElementById('backup-texto');
-    if (ta) ta.value = String(r.result);
-    restaurarDeTexto(String(r.result), true);
-  };
+  r.onload = () => restaurarDeTexto(String(r.result));
   r.onerror = () => alert('Não foi possível ler o arquivo.');
   r.readAsText(f);
   input.value = '';
@@ -1722,35 +2693,123 @@ function importarTexto(){
   const ta = document.getElementById('backup-texto');
   const txt = ta ? ta.value.trim() : '';
   if (!txt){ alert('Cole o conteúdo do backup na caixa primeiro.'); return; }
-  restaurarDeTexto(txt, false);
+  restaurarDeTexto(txt);
 }
 
-function restaurarDeTexto(txt, jaConfirmado){
+/* Identifica o tipo de backup: v3 pelo campo tipo, v2/antigos pela estrutura. */
+function detectarTipoBackup(obj){
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
+  const tipos = ['completo','fichas','historico'];
+  if (obj.app === 'treino-academia' && obj.dados && typeof obj.dados === 'object' && !Array.isArray(obj.dados)){
+    if (tipos.indexOf(obj.tipo) >= 0) return obj.tipo;
+    if (obj.versao != null && Number(obj.versao) <= 2) return 'completo';
+  }
+  let d = (obj.dados && typeof obj.dados === 'object' && !Array.isArray(obj.dados)) ? obj.dados : obj;
+  if (d.app && typeof d.app === 'object' && d.app.treinos && typeof d.app.treinos === 'object' && !Array.isArray(d.app.treinos)) return 'completo';
+  const temTreinos = !!(d.treinos && typeof d.treinos === 'object' && !Array.isArray(d.treinos));
+  const temHist = Array.isArray(d.historico);
+  if (temTreinos && temHist) return 'completo';
+  if (temTreinos) return 'fichas';
+  if (temHist) return 'historico';
+  return null;
+}
+
+function encerrarAmbienteParaImportar(){
+  pararTimer();
+  cancelarAgendados();
+  calarVoz();
+  liberarWakeLock();
+  limparSessao();
+  ui.exec = null;
+  ui.skipFeedback = null;
+  ui.retomadoEm = 0;
+  ui.tela = 'home';
+  ui.letra = null;
+  ui.editando = null;
+  ui.histAberto = null;
+  ui.histFiltro = 'todos';
+}
+
+function restaurarDeTexto(txt){
   let obj;
   try { obj = JSON.parse(txt); }
   catch(e){ alert('Backup inválido: não é um JSON válido.'); return; }
 
-  const dados = obj && obj.dados ? obj.dados : obj;
-  if (!dados || typeof dados !== 'object' || !dados.treinos){
-    alert('Backup inválido: estrutura não reconhecida.');
+  const tipo = detectarTipoBackup(obj);
+  if (!tipo){ alert('Backup inválido: estrutura não reconhecida.'); return; }
+  const envelope = !!(obj && obj.dados && typeof obj.dados === 'object' && !Array.isArray(obj.dados));
+  const d = envelope ? obj.dados : obj;
+
+  /* ---------- BACKUP COMPLETO (v3 ou antigos v2/v1) ---------- */
+  if (tipo === 'completo'){
+    let dados = d;
+    if (dados && dados.app && typeof dados.app === 'object' && !Array.isArray(dados.app)) dados = dados.app;
+    if (!dados || typeof dados !== 'object' || Array.isArray(dados) ||
+        !dados.treinos || typeof dados.treinos !== 'object' || Array.isArray(dados.treinos)){
+      alert('Backup completo inválido: fichas não encontradas.');
+      return;
+    }
+    const novo = normalizarApp(dados);
+    const letras = Object.keys(novo.treinos);
+    if (!confirm(`Restaurar backup completo?\n\nIsso substitui fichas, histórico e ajustes pelos dados do arquivo (${rotuloLetras(letras)}, ${novo.historico.length} sessão(ões) no histórico).`)) return;
+    app = novo;
+    salvarApp();
+    encerrarAmbienteParaImportar();
+    alert('Backup completo restaurado com sucesso.');
+    render();
     return;
   }
-  if (!jaConfirmado){
-    if (!confirm('Restaurar este backup? Os dados atuais serão substituídos.')) return;
+
+  /* ---------- SOMENTE FICHAS ---------- */
+  if (tipo === 'fichas'){
+    const treinosIn = d && d.treinos;
+    if (!treinosIn || typeof treinosIn !== 'object' || Array.isArray(treinosIn)){
+      alert('Backup de fichas inválido: treinos não encontrados.');
+      return;
+    }
+    let letras = (d.formato && Array.isArray(d.formato.letras)) ? sanitizarLetras(d.formato.letras) : [];
+    if (!letras.length) letras = LETRAS_MAX.filter(l => Object.prototype.hasOwnProperty.call(treinosIn, l));
+    if (!letras.length){
+      alert('Backup de fichas inválido: nenhuma letra de treino reconhecida.');
+      return;
+    }
+    const formatoIn = {
+      id: (d.formato && d.formato.id) || 'personalizado',
+      nome: (d.formato && d.formato.nome) || 'Personalizado',
+      letras: letras
+    };
+    const tmp = normalizarApp({ treinos: treinosIn, historico: [], config: { formato: formatoIn, onboardingFeito: true } });
+    if (!confirm(`Importar fichas (${rotuloLetras(letras)})?\n\nSubstitui apenas as fichas atuais. Histórico e ajustes serão mantidos.`)) return;
+    app.treinos = tmp.treinos;
+    app.config.formato = tmp.config.formato;
+    app.config.onboardingFeito = true;
+    salvarApp();
+    encerrarAmbienteParaImportar();
+    alert('Fichas importadas com sucesso.');
+    render();
+    return;
   }
-  app = normalizarApp(dados);
-  salvarApp();
-  pararTimer();
-  liberarWakeLock();
-  limparSessao();
-  ui.exec = null;
-  ui.tela = 'home';
-  ui.letra = null;
-  ui.editando = null;
-  ui.skipFeedback = null;
-  ui.retomadoEm = 0;
-  alert('Backup restaurado com sucesso.');
-  render();
+
+  /* ---------- SOMENTE HISTÓRICO ---------- */
+  if (tipo === 'historico'){
+    const histIn = d && d.historico;
+    if (!Array.isArray(histIn)){
+      alert('Backup de histórico inválido: lista de sessões não encontrada.');
+      return;
+    }
+    const tmp = normalizarApp({ treinos: app.treinos, historico: histIn, config: app.config });
+    const importados = tmp.historico;
+    if (histIn.length && !importados.length){
+      alert('Backup de histórico inválido: nenhuma sessão reconhecida.');
+      return;
+    }
+    if (!confirm(`Importar histórico (${importados.length} sessão(ões))?\n\nSubstitui apenas o histórico atual. Fichas e ajustes serão mantidos.`)) return;
+    app.historico = importados;
+    salvarApp();
+    encerrarAmbienteParaImportar();
+    alert('Histórico importado com sucesso.');
+    render();
+  }
 }
 
 /* ============================================================
@@ -1788,11 +2847,81 @@ function tentarRestaurarSessao(){
 }
 
 /* ============================================================
+   INSTALAR COMO APLICATIVO (PWA)
+============================================================ */
+const LS_INSTALL_DISP = 'treino_instalar_dispensado_v1';
+let promptInstalar = null;
+
+function ehStandalone(){
+  try {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone === true ||
+      (document.referrer || '').indexOf('android-app://') === 0;
+  } catch(e){ return false; }
+}
+function carregarInstalarDispensado(){
+  try { return localStorage.getItem(LS_INSTALL_DISP) === '1'; } catch(e){ return false; }
+}
+async function instalarApp(){
+  if (ehStandalone()){
+    ui.instalarDispensado = true;
+    if (ui.tela === 'home') render();
+    return;
+  }
+  if (promptInstalar){
+    try {
+      promptInstalar.prompt();
+      const escolha = await promptInstalar.userChoice;
+      if (escolha && escolha.outcome === 'accepted'){
+        promptInstalar = null;
+        ui.temPromptInstalar = false;
+        ui.instalarDispensado = true;
+        try { localStorage.setItem(LS_INSTALL_DISP, '1'); } catch(e){}
+        if (ui.tela === 'home') render();
+        return;
+      }
+    } catch(e){}
+    promptInstalar = null;
+    ui.temPromptInstalar = false;
+  }
+  alert('Para instalar o Treino como aplicativo:\n\n' +
+    '• Android (Chrome): menu ⋮ › “Instalar aplicativo” ou “Adicionar à tela inicial”.\n' +
+    '• iPhone/iPad (Safari): botão Compartilhar › “Adicionar à Tela de Início”.\n' +
+    '• Computador (Chrome/Edge): ícone de instalação na barra de endereço ou menu › “Instalar Treino”.');
+}
+function dispensarInstalar(){
+  ui.instalarDispensado = true;
+  try { localStorage.setItem(LS_INSTALL_DISP, '1'); } catch(e){}
+  if (ui.tela === 'home') render();
+}
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  promptInstalar = e;
+  ui.temPromptInstalar = true;
+  if (ui.tela === 'home') render();
+});
+window.addEventListener('appinstalled', () => {
+  promptInstalar = null;
+  ui.temPromptInstalar = false;
+  ui.instalarDispensado = true;
+  try { localStorage.setItem(LS_INSTALL_DISP, '1'); } catch(e){}
+  if (ui.tela === 'home') render();
+});
+
+/* ============================================================
    INIT
 ============================================================ */
+ui.instalarDispensado = carregarInstalarDispensado();
 const retomou = tentarRestaurarSessao();
+if (!app.config.onboardingFeito && !retomou){
+  ui.tela = 'onboarding';
+  ui.onbDias = Math.min(LETRAS_MAX.length, Math.max(1, letrasAtivas().length));
+}
 render();
-if (retomou && ui.exec && ui.exec.fase === 'descanso') iniciarTimer();
+if (retomou && ui.exec && ui.exec.fase === 'descanso'){
+  agendarSonsDescanso();
+  iniciarTimer();
+}
 if (retomou && ui.exec && ui.exec.fase !== 'fim') solicitarWakeLock();
 
 /* Salvamentos automáticos */
@@ -1805,17 +2934,27 @@ window.addEventListener('beforeunload', salvarSessao);
 /* Recalcula o timer e reativa o Wake Lock quando volta do segundo plano */
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible'){
-    if (ui.exec && ui.exec.fase === 'descanso' && !timerId) iniciarTimer();
+    if (ui.exec && ui.exec.fase === 'descanso'){
+      if (!timerId) iniciarTimer();
+      agendarSonsDescanso();
+    }
     if (ui.exec && ui.exec.fase !== 'fim') solicitarWakeLock();
   }
 });
 
-/* Registra o Service Worker (PWA) */
+/* Registra o Service Worker (PWA) e recarrega uma vez quando há versão nova */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
+    const jaEraControlada = !!navigator.serviceWorker.controller;
+    let recarregando = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!jaEraControlada || recarregando) return;
+      recarregando = true;
+      window.location.reload();
+    });
     navigator.serviceWorker
-      .register('./sw.js')
-      .then((reg) => console.log('SW registrado:', reg.scope))
+      .register('./sw.js', { updateViaCache: 'none' })
+      .then((reg) => { reg.update().catch(() => {}); })
       .catch((err) => console.error('Falha ao registrar SW:', err));
   });
 }
